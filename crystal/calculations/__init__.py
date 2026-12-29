@@ -1,0 +1,1 @@
+"""Safe calculation tools."""
