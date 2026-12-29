@@ -13,13 +13,9 @@ from nyxcore.config import settings
 from nyxcore.memory.store import ConversationStore
 
 BASE_DIR = Path(__file__).resolve().parent
-app = FastAPI(
-    title=settings.app_name,
-    version="27.0.0",
-    description="NYXCORE N27 powered by CRYSTAL C27",
-)
+app = FastAPI(title=settings.app_name, version="27.0.0",
+              description="NYXCORE N27 powered by CRYSTAL C27")
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
-
 store = ConversationStore(settings.data_dir / "conversations.json", settings.max_history)
 engine = CrystalEngine()
 
@@ -43,12 +39,9 @@ def home():
 
 @app.get("/api/health")
 def health():
-    return {
-        "status": "ok",
-        "application": settings.app_name,
-        "engine": settings.engine_name,
-        "model": engine.provider.describe(),
-    }
+    return {"status": "ok", "application": settings.app_name,
+            "engine": settings.engine_name, "model": engine.provider.describe(),
+            "live_web_search": True}
 
 
 @app.get("/api/capabilities")
@@ -56,18 +49,12 @@ def capabilities():
     return {
         "application": "NYXCORE N27",
         "intelligence_engine": "CRYSTAL C27",
-        "features": [
-            "general language-model conversations when a provider is configured",
-            "conversation history",
-            "safe arithmetic calculator",
-            "web interface",
-        ],
-        "tools": {
-            "calculator": True,
-            "web_search": False,
-            "file_access": False,
-            "code_execution": False,
-        },
+        "features": ["browser chat", "general language-model conversations",
+                     "conversation history", "safe arithmetic", "live web search",
+                     "K-pop and Korean entertainment search", "Miraculous search",
+                     "Pokémon Horizons search"],
+        "tools": {"calculator": True, "web_search": True,
+                  "file_access": False, "code_execution": False},
     }
 
 
