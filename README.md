@@ -1,72 +1,33 @@
-# NYXCORE N27 — Fandom & Beyond
+# NYXCORE N27 — Browser AI
 
-**NYXCORE** is the browser-based AI application. **CRYSTAL C27** is its intelligence engine.
+**NYXCORE** is a static website. **CRYSTAL C27** runs directly inside the visitor's browser.
 
-NYXCORE is designed for normal conversational questions, with extra focus on K-pop, Korean entertainment, Miraculous and Pokémon Horizons. It can search the public web for current information and pass the results to the connected language model.
+## Open it
+When GitHub Pages is enabled for this repository, open the published Pages URL. The root `index.html` forwards to `/static/` automatically.
 
-## What it does
-- Chat through a responsive website in Chrome or another browser.
-- Understand ordinary language, follow-up questions and conversation history.
-- Search the web for K-pop groups, idols, soloists, actors, releases, comebacks, tours, charts and entertainment news.
-- Search for Miraculous characters, lore, episodes, seasons, films and official news.
-- Search for Pokémon Horizons characters, Pokémon, episodes, arcs, seasons and official announcements.
-- Answer general questions using the configured language model.
-- Use a safe arithmetic calculator.
+## No backend
+The GitHub Pages version uses:
+- HTML, CSS and JavaScript only.
+- Transformers.js loaded from jsDelivr.
+- The Qwen2.5 0.5B Instruct model from the ONNX Community on Hugging Face, quantized for browser inference.
+- WebGPU when supported, with a WebAssembly CPU fallback.
+- GDELT's public news search API for live news results.
 
-## Important architecture note
-CRYSTAL is the application orchestration layer, not a newly trained foundation model. General language understanding comes from the model configured below. Live search uses the DDGS search library and requires an internet connection from the backend server. Search results are snippets and links; the AI should distinguish confirmed announcements from rumours.
+There is no FastAPI server, Python runtime, Ollama service, or hosted model API required for the static chat page. The old Python application files remain in the repository as a separate optional prototype; the GitHub Pages entry point does not call them.
 
-## Run locally (Windows PowerShell)
-1. Install Python 3.10+.
-2. Create and activate an environment:
-   ```powershell
-   py -m venv .venv
-   .venv\\Scripts\\Activate.ps1
-   pip install -r requirements.txt
-   Copy-Item .env.example .env
-   ```
-3. Install and run Ollama, then download a model suitable for your computer:
-   ```powershell
-   ollama pull llama3.2
-   ```
-4. Start NYXCORE:
-   ```powershell
-   python -m uvicorn nyxcore.main:app --host 127.0.0.1 --port 8000
-   ```
-5. Open **http://127.0.0.1:8000** in Chrome.
+## First visit
+The browser downloads the model files on first use. This can take a while and uses browser storage/cache. Later visits may reuse cached files. A modern desktop browser with a working WebGPU implementation is recommended. CPU fallback may be slow and may need substantial memory.
 
-## Hosted model option
-Set these values in your private `.env` file:
-```env
-NYXCORE_PROVIDER=openai-compatible
-NYXCORE_MODEL_BASE_URL=https://YOUR_PROVIDER_BASE_URL
-NYXCORE_MODEL_NAME=YOUR_MODEL_ID
-NYXCORE_MODEL_API_KEY=YOUR_SECRET_KEY
-```
-The provider base URL must be compatible with the OpenAI Chat Completions API. Never commit real API keys to GitHub.
+## Live information
+For questions that appear to need recent updates, NYXCORE queries GDELT from the browser and supplies returned article titles, dates, and links to the local model. Search can fail due to network, browser CORS, or third-party service availability. If it fails, NYXCORE says it could not verify current information. Search results are not proof that a rumour is true; the model is instructed to distinguish confirmed reports from speculation.
 
-## Deploying it as a public website
-This is a Python/FastAPI application, not a GitHub Pages-only static site. The website needs a Python-capable host to run the API and perform server-side web searches. Deploy the repository to a Python web host, set the environment variables there, and use this start command:
-```bash
-uvicorn nyxcore.main:app --host 0.0.0.0 --port $PORT
-```
-Do not expose the model API key in browser JavaScript. For public deployment, add authentication, rate limits, HTTPS, per-user data isolation and persistent database storage. A free host may sleep or have usage limits.
+## Privacy and limitations
+- Chat history is kept in the current page's memory only and disappears when the page is reloaded.
+- Model inference happens in the browser after model download.
+- Search queries are sent to the public GDELT service.
+- Model quality is limited by the small 0.5B parameter model. It is not equivalent to a large hosted assistant and may make mistakes.
+- No API keys are embedded in the website.
+- This browser-only version has no account system, cloud sync, server-side memory, voice, image understanding, or autonomous actions.
 
-## API
-- `GET /` — browser interface
-- `GET /api/health` — application and model status
-- `GET /api/capabilities` — available features
-- `POST /api/chat` — chat with CRYSTAL
-- `DELETE /api/conversations/{id}` — clear one conversation
-
-## Tests
-```bash
-pytest -q
-```
-
-## Current limitations
-- Search depends on the search provider and backend internet access; results may be incomplete or unavailable.
-- The language model must be configured separately.
-- Search is not a guarantee that every rumour, fan post, or breaking story is true.
-- No image understanding, voice, autonomous actions, arbitrary file access or code execution yet.
-- The GitHub repository page itself is source code; it does not run the app. Open the deployed app URL or the local server URL in Chrome.
+## Repository
+The static GitHub Pages entry point is `index.html`; the chat UI and JavaScript are in `static/`.
