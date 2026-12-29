@@ -9,7 +9,17 @@ let conversationId=null;
 function addMessage(role,text){
   const item=document.createElement('div');
   item.className='message '+role;
-  item.textContent=text;
+  if(role==='assistant'){
+    const linkPattern=/\\[([^\\]]+)\\]\\((https?:\\/\\/[^)\\s]+)\\)/g;
+    let last=0, match;
+    while((match=linkPattern.exec(text))!==null){
+      item.appendChild(document.createTextNode(text.slice(last,match.index)));
+      const link=document.createElement('a');
+      link.href=match[2]; link.textContent=match[1]; link.target='_blank'; link.rel='noopener noreferrer';
+      item.appendChild(link); last=linkPattern.lastIndex;
+    }
+    item.appendChild(document.createTextNode(text.slice(last).replace(/\\*\\*(.*?)\\*\\*/g,'$1')));
+  }else{item.textContent=text;}
   messages.appendChild(item);
   messages.scrollTop=messages.scrollHeight;
   return item;
