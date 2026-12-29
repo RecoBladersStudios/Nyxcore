@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="NYXCORE — a browser AI for K-pop, Korean entertainment, Miraculous, Pokémon and everyday questions.">
+  <title>NYXCORE N27 — Fandom & Beyond</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">N</span><span>NYXCORE</span><small>N27</small></a>
+    <div class="engine-status"><span class="status-dot" id="status-dot"></span>CRYSTAL C27 <span class="status-label" id="engine-status">IN-BROWSER</span></div>
+  </header>
+  <main class="main">
+    <section class="hero" id="welcome">
+      <div class="orb">✧</div>
+      <p class="eyebrow">YOUR FANDOM UNIVERSE, CONNECTED</p>
+      <h1>Ask about<br><span>anything.</span></h1>
+      <p class="subheading">K-pop, idols, actors, comebacks, Miraculous, Pokémon Horizons, fresh news — and everyday questions. Runs right in your browser. No app server.</p>
+      <div class="topic-chips"><span>K-POP & K-DRAMAS</span><span>MIRACULOUS</span><span>POKÉMON HORIZONS</span><span>GENERAL AI</span></div>
+      <div class="quick-prompts">
+        <button data-prompt="Give me the latest K-pop news.">Latest K-pop</button>
+        <button data-prompt="What's new with Miraculous?">Miraculous news</button>
+        <button data-prompt="What's happening in Pokémon Horizons?">Pokémon Horizons</button>
+      </div>
+      <div class="model-note" id="model-note">The browser AI model loads the first time you send a message.</div>
+    </section>
+    <section class="chat" aria-label="Conversation">
+      <div class="chat-heading"><span>CRYSTAL CHAT</span><span class="live-search-label">⌕ LIVE NEWS SEARCH</span></div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <form id="chat-form" class="composer">
+        <textarea id="message-input" rows="1" maxlength="4000" placeholder="Ask NYXCORE anything..." aria-label="Message NYXCORE"></textarea>
+        <button id="send-button" type="submit" aria-label="Send message">↑</button>
+      </form>
+      <div class="composer-note">Enter to send · Shift + Enter for a new line · First model load needs internet</div>
+    </section>
+  </main>
+  <footer><span>NYXCORE N27</span><span>CRYSTAL C27 · BROWSER AI</span><span id="mode-label">NO BACKEND REQUIRED</span></footer>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
