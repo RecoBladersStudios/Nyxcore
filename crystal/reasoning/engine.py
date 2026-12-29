@@ -108,11 +108,11 @@ class CrystalEngine:
     @staticmethod
     def _extract_expression(message: str) -> str | None:
         candidate = message.strip()
-        candidate = re.sub(r"^(what is|calculate|compute)\\s+", "", candidate, flags=re.IGNORECASE)
+        candidate = re.sub(r"^(what is|calculate|compute)\s+", "", candidate, flags=re.IGNORECASE)
         candidate = candidate.rstrip(" ?").replace("^", "**")
         if not candidate or len(candidate) > 200:
             return None
-        if not re.fullmatch(r"[\\d\\s.+*/()%\\-^a-zA-Z_*]+", candidate):
+        if not re.fullmatch(r"[\d\s.+*/()\-^a-zA-Z_*]+", candidate):
             return None
         if not any(char.isdigit() for char in candidate):
             return None
